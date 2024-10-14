@@ -1,175 +1,155 @@
 ## Introduction
 
-TODO: Provide a Product Description.
+### Product Description
 
-- Describe why the software (or upgrade) is being developed,  
-- List the most important features and capabilities,  
-- What is the software project intended to accomplish (objectives) 
+The IE Bank Corporation's bank account management system is undergoing an upgrade to introduce new features that enhance user experience and improve data management. The decision to develop this software focuses on extending the web application’s capabilities while addressing the bank’s business needs, regulatory requirements, and scalability. The upgrade addresses gaps in the current system, particularly adding the "country" field, improving testing and security, and ensuring better deployment practices. 
 
-This section should also summarize the decision to develop software of a particular type. 
-For some software types, certain sections are not applicable
+The primary objectives of this software project are:
+- To provide a user-friendly homepage.
+- To add the ability for users to enter and manage the country field for bank accounts.
+- To enhance overall system reliability, maintainability, and security through better testing and automated deployment.
+- To implement a User Acceptance Testing (UAT) environment for testing the features before production deployment.
 
+**Key Features:**
+1. Addition of a new country field for account creation.
+2. Introduction of a home page for easier navigation.
+3. Improved security with encryption in transit and at rest, as well as OAuth-based user authentication.
+4. Automated deployment pipelines using GitHub Actions and integration with Azure.
+5. Infrastructure as code (IaC) for easy management of cloud resources.
 
-## Assumptions and Constrains
+## Assumptions and Constraints
 
 ### Assumptions
 
-TODO: Provide a list of assumptions that are made in the design of the software.
-
-Assumptions are statements about future situations, beyond the control of the project, 
-whose outcome influence the success of a project. Identify basic assumptions upon which 
-the specific software requirements depend such that if the assumptions change, the 
-requirements also change.
-
-Assumptions include:  
-- Availability of a hardware / software platform  
-- Developments in technology  
-- Availability of personnel 
-- Availability of specific equipment
+- The required software platforms (Azure, Node.js, Vue.js, Python, PostgreSQL) and infrastructure will be available and functional throughout the project.
+- All personnel involved (developers, testers, business analysts) have the necessary technical skills.
+- Azure subscription will be available and affordable for the duration of the project.
+- The system's existing codebase is free from significant bugs that could hinder progress.
+- Required equipment and development tools are available for use in different environments.
 
 ### Constraints
 
-TODO: Provide a list of constraints that are imposed on the design of the software.
-
-Constraints are conditions outside the control of the project that limit the design 
-alternatives. Describe any high level items that limit the developer's options for designing 
-the software such as: 
-- Standards (including hardware and software) Imposed on the Solution  
-- Schedule  
-- Budget  
-- Preferred Software Programming Language(s)  
-- Required Development Tools  
-- Handling of Security Requirements (if any)  
-- Potential Risks 
-- Policy and Regulation
-
+- The system must adhere to industry standards for data security and regulatory compliance, including GDPR.
+- Frontend development must use Vue.js, and backend development must use Flask (Python).
+- Deployment is restricted to Azure App Services and Azure PostgreSQL databases.
+- Project timelines are strictly defined, with the final delivery scheduled for October 14, 2024.
+- The system should be budget-friendly, with the infrastructure based on the affordable B1 Azure App Service Plan.
+  
 ## General System Description
 
 ### System Context
 
-TODO: Describe the functions of each component and identify the respective interfaces (frontend, backend, database)
+The IE Bank Account Management System allows users to manage bank accounts through a Model-View-Controller (MVC) architecture. The system consists of:
+- **Frontend (Vue.js)**: A user interface where users can create, update, and delete bank accounts.
+- **Backend (Flask)**: Provides RESTful APIs for performing operations such as account creation and updates.
+- **Database (PostgreSQL)**: Stores all account information, including the new country field.
 
-### Infrastructure Architecture design
+### Infrastructure Architecture Design
 
-TODO: Draw a diagram that depicts the infrastructure architecture design of the system for each environment. Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
+The system is hosted on Microsoft Azure, with separate deployments for development, UAT, and production environments. Each environment includes:
+- **Azure App Service**: Hosts both the frontend and backend.
+- **Azure PostgreSQL**: Stores bank account data and is configured with high availability.
+- **Azure Application Insights**: Monitors system performance and logs errors.
 
-Reference links:
-- Basic web application: https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app
-- Scalable web and mobile applications using Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/scalable-web-and-mobile-applications-using-azure-database-for-postgresql
-- Azure Well-Architected Framework perspective on Azure App Service (Web Apps): https://learn.microsoft.com/en-us/azure/well-architected/service-guides/app-service-web-apps
-- Azure Well-Architected Framework review - Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/well-architected/service-guides/postgresql
-- Azure App Service: https://learn.microsoft.com/en-us/azure/app-service/overview
-- Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/service-overview
+### Environments Design
 
-### Environments design
+- **Local Development Environment**: Uses SQLite for testing, Vue.js for the frontend, and Flask for the backend.
+- **Cloud Development Environment**: Hosted on Azure with PostgreSQL for the database.
+- **User Acceptance Testing (UAT)**: A production-like environment used for validating functionality before the final deployment.
 
-TODO: Describe the environments the proposed system requires: local development environment, cloud  development environment and user acceptance test environment.
+### Release Strategy
 
-Describe the purpose of each environments and the components they are made of.
+The system follows a CI/CD pipeline using GitHub Actions. Code is first deployed to the development environment, followed by UAT for testing. Upon approval, the final code is pushed to production.
 
-### Release strategy
+## Functional Requirements
 
-TODO: Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
+1. Create a new bank account with fields for name, currency, and country.
+2. Edit account details (name, currency, country).
+3. View all accounts, including account number and balance.
+4. Delete an account by its unique ID.
+5. Query accounts based on specific fields (account number, name, etc.).
+6. Display a homepage for navigation.
+7. Validate country field selection from a predefined list.
+8. Ensure unique account numbers during account creation.
+9. Encrypt sensitive data during transmission.
+10. Log all transactions and modifications for auditing.
+11. Provide user-friendly error messages.
+12. Handle 500 concurrent users without performance degradation.
+13. Support for RESTful API integration.
+14. Automated testing of HTTP methods (GET, POST, PUT, DELETE).
+15. Load the frontend dynamically with account details.
+16. Ensure only authorized users access account information.
+17. Provide real-time updates to the UI.
+18. Implement form validation for all input fields.
+19. Handle system failures with auto-scaling.
+20. Ensure compliance with banking industry regulations.
 
-## Functional requirements
-
-TODO: describe 20 functional requirements. These requirements should describe high-level business functions performed by the system. Each requirement should be uniquely numbered and identified for traceability.  
-- Describe engineering algorithms and business rules to be used in general terms  
-- Describe sources of inputs (manual data entry, read files, etc.) 
-- Describe the range of validity of input and validation  
-- Describe any processing requirements: such as validity checks, sequence of operations, error handling, or responses to abnormal situations and degraded operations  
-- Describe the outputs required: such as report formats, plotting, etc. 
-- Requirements Traceability Matrix: A Requirements Traceability Matrix (RTM) helps track the requirements and features of the software throughout the software process.
-
-## Non-functional requirements
+## Non-functional Requirements
 
 ### Security
+1. All sensitive data must be encrypted (TLS/SSL).
+2. OAuth-based authentication for access control.
+3. API requests should be validated for security.
+4. Securely store credentials using Azure Key Vault.
+5. Implement network security rules to limit database access.
 
-TODO: describe 5 non functional requirements for application system security controls applied for each environment;
-
-Reference links:
-- Azure App Service: https://learn.microsoft.com/en-us/azure/app-service/overview-security
-- Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-security
-
-### Availability and reliability
-
-TODO: describe 5 non functional requirements for system availability, which is the time when the application must be available for use and times that are most acceptable for maintenance; and for system reliability, which is the probability that the system will operate without failure over a specified time period. Reliability aims to minimize system failures and downtime, while availability aims to maximize operational time.
-
-Reference links:
-- Service Level Agreements (SLA) for Azure Services: https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?lang=1
-- Product availability: https://azure.microsoft.com/en-us/explore/global-infrastructure/products-by-region/
-- Azure reliability documentation: https://learn.microsoft.com/en-us/azure/reliability/overview
-- Reliability guides by service: https://learn.microsoft.com/en-us/azure/reliability/overview-reliability-guidance
-- Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
-- PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
+### Availability and Reliability
+1. The system must maintain 99.9% uptime.
+2. Azure autoscaling should handle traffic spikes.
+3. Regular system health checks and load testing.
+4. Maintenance should occur outside of peak hours.
+5. Backup mechanisms to restore lost data.
 
 ### Recoverability
-
-TODO: describe 5 non functional requirements for system recoverability, which is the ability to restore the system to a specified operational level after a disaster or other failure. Recoverability aims to minimize the time and data lost during a system failure.
-
-Reference links:
-- Disaster recovery overview: https://learn.microsoft.com/en-us/azure/reliability/disaster-recovery-overview
-- Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
-- PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
+1. Daily backups of all critical data.
+2. Disaster recovery plans with 30-minute recovery time.
+3. Geographic redundancy for the database.
+4. Failover mechanisms in place for application failure.
+5. Automated system alerts for critical failures.
 
 ### Business Continuity
+1. Redundant systems to ensure service during failures.
+2. Data replication across regions for resilience.
+3. Regular disaster recovery drills.
+4. Clear communication protocols during downtime.
+5. 24-hour service restoration after major incidents.
 
-TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
+### Cost Management
+1. Autoscaling to reduce idle costs.
+2. Regular cost monitoring with alerts for overruns.
+3. Use Azure Reserved Instances to reduce hosting costs.
+4. Limit resources in non-production environments.
+5. Optimize the usage of Azure resources based on demand.
 
-Reference links:
-- Business Continuity Management Program: https://learn.microsoft.com/en-us/azure/reliability/business-continuity-management-program
+### System Maintenance and Support
+1. Real-time monitoring with Azure Monitor.
+2. Apply security patches within 48 hours of release.
+3. Regularly review logs to detect potential security threats.
+4. Provide comprehensive system documentation for developers.
+5. Ensure a 24-hour response time for any production issues.
 
-### Cost management
+## Software Modeling
 
-TODO: describe 5 non functional requirements for cost management, which is the process of planning and controlling the budget of a project or business. Cost management aims to minimize the cost of the project or business.
+### Use Case and Sequential Model
 
-Reference links:
-- Gets started: Manage cloud costs: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/get-started/manage-costs
-- Azure App Service: https://azure.microsoft.com/en-us/pricing/details/app-service/linux
-- PostgreSQL: https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
+1. **Register User**: A user registers for a bank account, entering their name, password, and country details.
+2. **Create Account**: A user creates an account by providing name, currency, and country.
+3. **Edit Account**: A user edits the account information, updating details like name and currency.
 
-### System maintenance and support
+### Entity Relationship Diagram
 
-TODO: describe 5 non functional requirements for system maintenance and support, which is the process of maintaining and supporting the system for end users in production. System maintenance and support aims to minimize the time and effort required to maintain and support the system.
+A diagram depicting the relationships between users, accounts, transactions, and countries will be included.
 
-Reference links:
-- Azure Monitor overview: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
-- Azure Application Insights overview: https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview
-- Overview of Log Analytics in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview
-- Apply design principles and advanced operations: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/design-principles
-- Workload operations in cloud management: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/considerations/workload
+### Data Flow Diagram
 
-## Software modelling
+A diagram showing the flow of data between the frontend, backend, and database will be included.
 
-### Use Case and Sequential model
+## Software Quality Assurance (SQA) Requirements
 
-TODO: Add at least 3 use case and sequence diagram/s and explain each use case. This sample table can be useful to qualify each use case.
+### Test Plan
 
-| Use Case Name | Register User |
-| --- | --- |
-| Summary | In order to get personalized or restricted information, place orders or do other specialized transactions a new user must register a username and password.
-| Basic Flow |  <ol><li> The use case start when a user indicates that he wants to register.</li><li>The system requests a username and password.</li><li>The user enters a username and password.</li><li>The system checks that the username does not duplicate any existing registered usernames.</li><li>The system requests a name (*), street, city, state, zipcode(*), phone and email address. Items marked by (*) are required.</li><li>The user enters the information.</li><li>The system determines the user's location and access level and stores all user information.</li><li>The system executes use case Register Preferences.</li><li>The system starts a login session and displays a welcome message based on the user's preferences.</li></ol>
-| Alternative Flows | <ul><li>Step 4: If the username duplicates an existing username the system displays a message and the use case goes back to step 2.</li><li>Step 5: If the user does not enter a required field, a message is displayed and the use case repeats step 4.
-| Extension Points | Register Preferences
-| Preconditions | none |
-| Postconditions | The user can now obtain data and perform functions according to his registered access level.
-| Business Rules | <ul><li>A registered user's location is the SBE location nearest his zip code.</li><li>Access levels are</li><ul><li>0: A user can access only data classification 0</li><li>1: The user can access data classification <= 1</li><li>2: The user can access data classification <= 2</li></ul></li></ul><br/>The default access level is 0
-
-Reference links:
-- Visual paradigm: https://online.visual-paradigm.com/app/diagrams/
-
-### Entity relationship diagram
-
-TODO: Add an entity relationship diagram that represents the data model of the system. -->
-
-### Data flow diagram
-
-TODO: Add a data flow diagram that represents the data flow of the system. -->
-
-## Software Quality Assurance (SQA) requirements
-
-### Test plan
-
-TODO: The following Test Plan sections contain a project-specific description of testing for this project.
-- Testing Approach: A general overview of the plan for testing the entire system is given here. Included are how each major group of software features will be tested, major testing activities, techniques, and testing tools to be used.
-- Tests to be Performed: This describe a detailed explanation of the tests that have been developed for the system, including links to each of the tests and to the test results.
+The testing plan includes:
+- **Unit Testing**: Verifying each individual component (backend functions, APIs).
+- **Functional Testing**: Testing the complete system for expected behavior.
+- **Integration Testing**: Ensuring smooth interaction between frontend, backend, and database.
+- **Load Testing**: Testing system performance under heavy load.
